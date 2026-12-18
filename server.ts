@@ -3030,7 +3030,7 @@ async function startServer() {
         console.warn('Background homr engine bootstrap failed (will retry on demand):', err?.message || err);
       });
   }
-  const PORT = 3000;
+  const PORT = Number.parseInt(process.env.PORT || '3000', 10);
   if (process.env.NODE_ENV === 'production') {
     app.use(express.static('dist'));
   } else {
