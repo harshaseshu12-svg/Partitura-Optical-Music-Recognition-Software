@@ -1,0 +1,527 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ============================================================================
+ * MATERIAL DESIGN 3 (MATERIAL YOU) & PIXEL UI SPRING SYSTEM
+ * Deep Obsidian Black (#050505) with Restrained Warm Amber Accents (#FBBF24)
+ * - Clean neutral dark obsidian surface container hierarchy (lowest -> highest)
+ * - Crisp M3 elevation shadows & subtle neutral hairlines
+ * - Pixel UI tactile spring press physics & smooth state-layer transitions
+ * ============================================================================ */
+
+:root {
+  /* M3 Tonal Surface Hierarchy (Deep Obsidian Black) */
+  --md-sys-color-background: #050505;
+  --md-sys-color-on-background: #f5f5f5;
+  --md-sys-color-surface: #0a0a0c;
+  --md-sys-color-surface-dim: #050506;
+  --md-sys-color-surface-bright: #25252d;
+  --md-sys-color-surface-container-lowest: #080809;
+  --md-sys-color-surface-container-low: #0e0e11;
+  --md-sys-color-surface-container: #141418;
+  --md-sys-color-surface-container-high: #1c1c22;
+  --md-sys-color-surface-container-highest: #25252d;
+  --md-sys-color-on-surface: #f4f4f5;
+  --md-sys-color-on-surface-variant: #a1a1aa;
+
+  /* M3 Primary (Warm Amber — reserved strictly for primary CTAs & focal accents) */
+  --md-sys-color-primary: #fbbf24;
+  --md-sys-color-primary-hover: #fcd34d;
+  --md-sys-color-on-primary: #1a1100;
+  --md-sys-color-primary-container: rgba(245, 158, 11, 0.14);
+  --md-sys-color-primary-container-hover: rgba(245, 158, 11, 0.22);
+  --md-sys-color-on-primary-container: #fde68a;
+
+  /* M3 Secondary (Emerald) */
+  --md-sys-color-secondary: #34d399;
+  --md-sys-color-secondary-hover: #6ee7b7;
+  --md-sys-color-on-secondary: #001a11;
+  --md-sys-color-secondary-container: rgba(16, 185, 129, 0.14);
+  --md-sys-color-secondary-container-hover: rgba(16, 185, 129, 0.22);
+  --md-sys-color-on-secondary-container: #a7f3d0;
+
+  /* M3 Tertiary (Sky) */
+  --md-sys-color-tertiary: #38bdf8;
+  --md-sys-color-on-tertiary: #001826;
+  --md-sys-color-tertiary-container: rgba(56, 189, 248, 0.14);
+  --md-sys-color-on-tertiary-container: #bae6fd;
+
+  /* M3 Error (Rose) */
+  --md-sys-color-error: #fb7185;
+  --md-sys-color-on-error: #290008;
+  --md-sys-color-error-container: rgba(244, 63, 94, 0.15);
+  --md-sys-color-error-container-hover: rgba(244, 63, 94, 0.24);
+  --md-sys-color-on-error-container: #fecdd3;
+
+  /* M3 Neutral Obsidian Outlines */
+  --md-sys-color-outline: #32323c;
+  --md-sys-color-outline-variant: #22222a;
+
+  /* M3 Neutral Ambient Elevation Shadows */
+  --md-sys-elevation-1:
+    0 2px 8px -2px rgba(0, 0, 0, 0.65),
+    0 1px 3px -1px rgba(0, 0, 0, 0.45),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.04);
+  --md-sys-elevation-2:
+    0 8px 20px -4px rgba(0, 0, 0, 0.72),
+    0 3px 8px -2px rgba(0, 0, 0, 0.52),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.06);
+  --md-sys-elevation-3:
+    0 16px 32px -6px rgba(0, 0, 0, 0.8),
+    0 6px 14px -4px rgba(0, 0, 0, 0.6),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+
+  /* M3 Shape Scale */
+  --md-sys-shape-corner-xs: 8px;
+  --md-sys-shape-corner-sm: 12px;
+  --md-sys-shape-corner-md: 16px;
+  --md-sys-shape-corner-lg: 20px;
+  --md-sys-shape-corner-xl: 24px;
+  --md-sys-shape-corner-full: 9999px;
+
+  /* Pixel UI Spring Curves (< 200ms latency budget) */
+  --md-sys-motion-spring-fast: cubic-bezier(0.22, 1.35, 0.36, 1);
+  --md-sys-motion-spring-soft: cubic-bezier(0.22, 1.2, 0.36, 1);
+  --md-sys-motion-emphasized: cubic-bezier(0.2, 0, 0, 1);
+  --md-sys-motion-duration-fast: 155ms;
+  --md-sys-motion-duration-medium: 185ms;
+}
+
+@layer base {
+  html, body {
+    background-color: var(--md-sys-color-background);
+    color: var(--md-sys-color-on-background);
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: var(--md-sys-color-outline) var(--md-sys-color-surface-container-lowest);
+  }
+
+  *::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  *::-webkit-scrollbar-track {
+    background: var(--md-sys-color-surface-container-lowest);
+  }
+
+  *::-webkit-scrollbar-thumb {
+    background: var(--md-sys-color-surface-container-highest);
+    border-radius: 9999px;
+    border: 2px solid var(--md-sys-color-surface-container-lowest);
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background: var(--md-sys-color-outline);
+  }
+
+  /* Pixel UI Tactile Spring Press Physics */
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]) {
+    position: relative;
+    transition:
+      transform var(--md-sys-motion-duration-fast) var(--md-sys-motion-spring-fast),
+      background-color var(--md-sys-motion-duration-fast) var(--md-sys-motion-emphasized),
+      border-color var(--md-sys-motion-duration-fast) var(--md-sys-motion-emphasized),
+      box-shadow var(--md-sys-motion-duration-fast) var(--md-sys-motion-emphasized),
+      color var(--md-sys-motion-duration-fast) var(--md-sys-motion-emphasized);
+    will-change: transform;
+  }
+
+  button:not(:disabled):active {
+    transform: scale(0.97);
+  }
+
+  [role="button"]:not([aria-disabled="true"]):active {
+    transform: scale(0.99);
+  }
+
+  /* M3 Pill Toggle Switch */
+  input[type="checkbox"] {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 44px;
+    height: 24px;
+    border-radius: 9999px;
+    background-color: var(--md-sys-color-surface-container-highest);
+    border: 1.5px solid var(--md-sys-color-outline);
+    position: relative;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition:
+      background-color var(--md-sys-motion-duration-fast) var(--md-sys-motion-emphasized),
+      border-color var(--md-sys-motion-duration-fast) var(--md-sys-motion-emphasized),
+      transform var(--md-sys-motion-duration-fast) var(--md-sys-motion-spring-fast);
+  }
+
+  input[type="checkbox"]::after {
+    content: "";
+    position: absolute;
+    top: 2.5px;
+    left: 2.5px;
+    width: 16px;
+    height: 16px;
+    border-radius: 9999px;
+    background-color: var(--md-sys-color-on-surface-variant);
+    transition:
+      transform var(--md-sys-motion-duration-fast) var(--md-sys-motion-spring-fast),
+      background-color var(--md-sys-motion-duration-fast) var(--md-sys-motion-emphasized);
+  }
+
+  input[type="checkbox"]:hover {
+    border-color: var(--md-sys-color-on-surface-variant);
+  }
+
+  input[type="checkbox"]:checked {
+    background-color: var(--md-sys-color-primary);
+    border-color: var(--md-sys-color-primary);
+  }
+
+  input[type="checkbox"]:checked::after {
+    transform: translateX(20px);
+    background-color: #1a1100;
+  }
+
+  /* M3 Focus-Visible Rings */
+  button:focus-visible,
+  [role="button"]:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  a:focus-visible {
+    outline: 2px solid var(--md-sys-color-primary);
+    outline-offset: 2px;
+  }
+
+  /* M3 Outlined Inputs & Selects */
+  input:not([type="checkbox"]):not([type="radio"]),
+  select,
+  textarea {
+    border-radius: var(--md-sys-shape-corner-sm);
+    background-color: var(--md-sys-color-surface-container-lowest);
+    border-color: var(--md-sys-color-outline-variant);
+    transition:
+      border-color var(--md-sys-motion-duration-fast) var(--md-sys-motion-emphasized),
+      background-color var(--md-sys-motion-duration-fast) var(--md-sys-motion-emphasized),
+      box-shadow var(--md-sys-motion-duration-fast) var(--md-sys-motion-emphasized);
+  }
+
+  input:not([type="checkbox"]):not([type="radio"]):focus,
+  select:focus,
+  textarea:focus {
+    border-color: var(--md-sys-color-primary);
+    box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.16);
+  }
+}
+
+.font-display {
+  font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+  font-variation-settings: 'SOFT' 50, 'WONK' 0;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================================================================
+ * Material Design 3 Component Classes (.md3-*)
+ * ============================================================================ */
+
+/* 1. Tonal Surface Containers */
+.md3-surface-lowest {
+  background-color: var(--md-sys-color-surface-container-lowest);
+  border-color: var(--md-sys-color-outline-variant);
+}
+
+.md3-surface-low {
+  background-color: var(--md-sys-color-surface-container-low);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-lg);
+  box-shadow: var(--md-sys-elevation-1);
+}
+
+.md3-surface {
+  background-color: var(--md-sys-color-surface-container);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-xl);
+  box-shadow: var(--md-sys-elevation-1);
+}
+
+.md3-surface-high {
+  background-color: var(--md-sys-color-surface-container-high);
+  border: 1px solid var(--md-sys-color-outline);
+  border-radius: var(--md-sys-shape-corner-lg);
+  box-shadow: var(--md-sys-elevation-2);
+}
+
+.md3-surface-highest {
+  background-color: var(--md-sys-color-surface-container-highest);
+  border: 1px solid var(--md-sys-color-outline);
+  border-radius: var(--md-sys-shape-corner-lg);
+  box-shadow: var(--md-sys-elevation-2);
+}
+
+.md3-top-app-bar {
+  background-color: rgba(8, 8, 10, 0.92);
+  backdrop-filter: blur(18px);
+  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
+}
+
+.md3-sub-app-bar {
+  background-color: rgba(14, 14, 17, 0.94);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--md-sys-color-outline-variant);
+}
+
+/* 2. M3 Elevated & Interactive Cards */
+.md3-card-elevated {
+  background-color: var(--md-sys-color-surface-container-low);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-xl);
+  box-shadow: var(--md-sys-elevation-1);
+  transition:
+    transform var(--md-sys-motion-duration-medium) var(--md-sys-motion-spring-soft),
+    box-shadow var(--md-sys-motion-duration-medium) var(--md-sys-motion-emphasized),
+    border-color var(--md-sys-motion-duration-medium) var(--md-sys-motion-emphasized),
+    background-color var(--md-sys-motion-duration-medium) var(--md-sys-motion-emphasized);
+}
+
+.md3-card-interactive {
+  background-color: var(--md-sys-color-surface-container);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-xl);
+  box-shadow: var(--md-sys-elevation-1);
+  transition:
+    transform var(--md-sys-motion-duration-medium) var(--md-sys-motion-spring-soft),
+    box-shadow var(--md-sys-motion-duration-medium) var(--md-sys-motion-emphasized),
+    border-color var(--md-sys-motion-duration-medium) var(--md-sys-motion-emphasized),
+    background-color var(--md-sys-motion-duration-medium) var(--md-sys-motion-emphasized);
+}
+
+.md3-card-interactive:hover {
+  background-color: var(--md-sys-color-surface-container-high);
+  border-color: var(--md-sys-color-outline);
+  box-shadow: var(--md-sys-elevation-2);
+  transform: translateY(-1.5px);
+}
+
+.md3-card-interactive:active {
+  transform: scale(0.99);
+}
+
+/* Neutralized Tonal Card Variants (no heavy yellow blocks) */
+.md3-harmonic-card-tonal,
+.md3-harmonic-card-amber {
+  background-color: var(--md-sys-color-surface-container);
+  color: var(--md-sys-color-on-surface);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-xl);
+  box-shadow: var(--md-sys-elevation-1);
+}
+
+/* 3. M3 Pill Buttons */
+.md3-btn-filled {
+  background-color: var(--md-sys-color-primary);
+  color: var(--md-sys-color-on-primary);
+  font-weight: 600;
+  border-radius: var(--md-sys-shape-corner-full);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+.md3-btn-filled:not(:disabled):hover {
+  background-color: var(--md-sys-color-primary-hover);
+  box-shadow: 0 4px 12px rgba(251, 191, 36, 0.24);
+}
+
+.md3-btn-filled-emerald {
+  background-color: var(--md-sys-color-secondary);
+  color: var(--md-sys-color-on-secondary);
+  font-weight: 600;
+  border-radius: var(--md-sys-shape-corner-full);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+
+.md3-btn-filled-emerald:not(:disabled):hover {
+  background-color: var(--md-sys-color-secondary-hover);
+  box-shadow: 0 4px 12px rgba(52, 211, 153, 0.22);
+}
+
+.md3-btn-tonal {
+  background-color: var(--md-sys-color-primary-container);
+  color: var(--md-sys-color-on-primary-container);
+  border: 1px solid rgba(251, 191, 36, 0.28);
+  border-radius: var(--md-sys-shape-corner-full);
+}
+
+.md3-btn-tonal:not(:disabled):hover {
+  background-color: var(--md-sys-color-primary-container-hover);
+  border-color: rgba(251, 191, 36, 0.45);
+}
+
+.md3-btn-tonal-danger {
+  background-color: var(--md-sys-color-error-container);
+  color: var(--md-sys-color-on-error-container);
+  border: 1px solid rgba(251, 113, 133, 0.35);
+  border-radius: var(--md-sys-shape-corner-full);
+}
+
+.md3-btn-tonal-danger:not(:disabled):hover {
+  background-color: var(--md-sys-color-error-container-hover);
+  border-color: rgba(251, 113, 133, 0.55);
+}
+
+.md3-btn-outlined {
+  background-color: var(--md-sys-color-surface-container);
+  color: var(--md-sys-color-on-surface);
+  border: 1px solid var(--md-sys-color-outline);
+  border-radius: var(--md-sys-shape-corner-full);
+}
+
+.md3-btn-outlined:not(:disabled):hover {
+  background-color: var(--md-sys-color-surface-container-high);
+  border-color: var(--md-sys-color-on-surface-variant);
+}
+
+/* 4. M3 Navigation Dock & Sleek Dark Active Pill Indicator */
+.md3-nav-dock {
+  background-color: var(--md-sys-color-surface-container-low);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-full);
+  padding: 3px;
+}
+
+.md3-nav-pill {
+  padding: 6px 13px;
+  border-radius: var(--md-sys-shape-corner-full);
+  color: var(--md-sys-color-on-surface-variant);
+  border: 1px solid transparent;
+  transition:
+    transform var(--md-sys-motion-duration-fast) var(--md-sys-motion-spring-fast),
+    background-color var(--md-sys-motion-duration-fast) var(--md-sys-motion-emphasized),
+    color var(--md-sys-motion-duration-fast) var(--md-sys-motion-emphasized),
+    border-color var(--md-sys-motion-duration-fast) var(--md-sys-motion-emphasized);
+}
+
+.md3-nav-pill:not(:disabled):hover {
+  background-color: var(--md-sys-color-surface-container-high);
+  color: var(--md-sys-color-on-surface);
+}
+
+.md3-nav-pill-active {
+  background-color: var(--md-sys-color-surface-container-highest);
+  color: var(--md-sys-color-on-surface) !important;
+  border: 1px solid var(--md-sys-color-outline);
+  box-shadow: var(--md-sys-elevation-1);
+  font-weight: 600;
+}
+
+/* 5. M3 Segmented Button Track */
+.md3-segmented-group {
+  background-color: var(--md-sys-color-surface-container-lowest);
+  border: 1px solid var(--md-sys-color-outline-variant);
+  border-radius: var(--md-sys-shape-corner-full);
+  padding: 3px;
+}
+
+.md3-segmented-btn {
+  border-radius: var(--md-sys-shape-corner-full);
+  transition:
+    transform var(--md-sys-motion-duration-fast) var(--md-sys-motion-spring-fast),
+    background-color var(--md-sys-motion-duration-fast) var(--md-sys-motion-emphasized),
+    color var(--md-sys-motion-duration-fast) var(--md-sys-motion-emphasized);
+}
+
+.md3-segmented-btn-active {
+  background-color: var(--md-sys-color-surface-container-highest);
+  color: var(--md-sys-color-on-surface) !important;
+  border: 1px solid var(--md-sys-color-outline);
+  font-weight: 600;
+}
+
+/* 6. M3 Navigation Drawer & Dialogs */
+.md3-drawer {
+  background-color: var(--md-sys-color-surface-container-low);
+  border-left: 1px solid var(--md-sys-color-outline-variant);
+  border-top-left-radius: var(--md-sys-shape-corner-xl);
+  border-bottom-left-radius: var(--md-sys-shape-corner-xl);
+  box-shadow: var(--md-sys-elevation-3);
+}
+
+.md3-dialog {
+  background-color: var(--md-sys-color-surface-container);
+  border: 1px solid var(--md-sys-color-outline);
+  border-radius: var(--md-sys-shape-corner-xl);
+  box-shadow: var(--md-sys-elevation-3);
+}
+
+/* 7. Global Dark Obsidian Surface Mapping */
+.bg-black {
+  background-color: var(--md-sys-color-background);
+}
+
+.bg-neutral-950 {
+  background-color: var(--md-sys-color-surface-container-low);
+}
+
+.bg-neutral-900 {
+  background-color: var(--md-sys-color-surface-container);
+}
+
+.bg-neutral-800 {
+  background-color: var(--md-sys-color-surface-container-high);
+}
+
+.border-neutral-800,
+.border-neutral-800\/80,
+.border-neutral-800\/90,
+.divide-neutral-800 > :not([hidden]) ~ :not([hidden]),
+.divide-neutral-800\/60 > :not([hidden]) ~ :not([hidden]),
+.divide-neutral-800\/70 > :not([hidden]) ~ :not([hidden]) {
+  border-color: var(--md-sys-color-outline-variant);
+}
+
+.border-neutral-700 {
+  border-color: var(--md-sys-color-outline);
+}
+
+.rounded-md {
+  border-radius: var(--md-sys-shape-corner-xs);
+}
+
+.rounded-lg {
+  border-radius: var(--md-sys-shape-corner-sm);
+}
+
+.rounded-xl,
+.rounded-2xl {
+  border-radius: var(--md-sys-shape-corner-lg);
+}
+
+button.rounded-md,
+button.rounded-lg,
+button.rounded-xs,
+button.rounded {
+  border-radius: var(--md-sys-shape-corner-full);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button:not(:disabled),
+  [role="button"]:not([aria-disabled="true"]),
+  .md3-card-elevated,
+  .md3-card-interactive,
+  .md3-segmented-btn,
+  .md3-nav-pill {
+    transition: none !important;
+    transform: none !important;
+  }
+}

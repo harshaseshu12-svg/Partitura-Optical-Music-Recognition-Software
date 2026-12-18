@@ -1,0 +1,305 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Phase 3: Hardened global primitives
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isValidStage(stage) {
+      return stage is string &&
+        stage.size() >= 1 &&
+        stage.size() <= 40 &&
+        stage in [
+          'stage0_preprocess',
+          'stage1_identify',
+          'stage2_horizontal',
+          'stage2_vertical',
+          'stage3_strips',
+          'stage5_homr'
+        ];
+    }
+
+    function isValidSection(sec) {
+      return sec is string &&
+        sec.size() >= 1 &&
+        sec.size() <= 40 &&
+        sec in [
+          'Woodwinds',
+          'Brass',
+          'Percussion',
+          'Strings',
+          'Keyboards',
+          'Vocal',
+          'Other'
+        ];
+    }
+
+    function isValidClef(c) {
+      return c is string &&
+        c.size() >= 1 &&
+        c.size() <= 20 &&
+        c in ['treble', 'bass', 'alto', 'tenor', 'percussion'];
+    }
+
+    // Blueprint validation helper for Project (/projects/{projectId})
+    function isValidProject(data, projectId) {
+      return data.keys().hasAll([
+          'projectId',
+          'ownerId',
+          'title',
+          'composer',
+          'ensembleType',
+          'keySignature',
+          'timeSignature',
+          'fileName',
+          'fileSize',
+          'pageCount',
+          'partsCount',
+          'transcribedPartsCount',
+          'activeStage',
+          'primaryMusicPage',
+          'stage2PageNum',
+          'scoreConcertFifths',
+          'stitchAllPages',
+          'selectedStripPartId',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'projectId',
+          'ownerId',
+          'title',
+          'composer',
+          'ensembleType',
+          'keySignature',
+          'timeSignature',
+          'fileName',
+          'fileSize',
+          'pageCount',
+          'partsCount',
+          'transcribedPartsCount',
+          'activeStage',
+          'primaryMusicPage',
+          'stage2PageNum',
+          'scoreConcertFifths',
+          'stitchAllPages',
+          'selectedStripPartId',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.projectId == projectId &&
+        isValidId(data.projectId) &&
+        data.ownerId == request.auth.uid &&
+        isValidId(data.ownerId) &&
+        data.title is string && data.title.size() >= 1 && data.title.size() <= 200 &&
+        data.composer is string && data.composer.size() >= 1 && data.composer.size() <= 200 &&
+        data.ensembleType is string && data.ensembleType.size() >= 1 && data.ensembleType.size() <= 120 &&
+        data.keySignature is string && data.keySignature.size() >= 1 && data.keySignature.size() <= 60 &&
+        data.timeSignature is string && data.timeSignature.size() >= 1 && data.timeSignature.size() <= 32 &&
+        data.fileName is string && data.fileName.size() >= 1 && data.fileName.size() <= 255 &&
+        data.fileSize is int && data.fileSize >= 0 && data.fileSize <= 500000000 &&
+        data.pageCount is int && data.pageCount >= 1 && data.pageCount <= 2000 &&
+        data.partsCount is int && data.partsCount >= 0 && data.partsCount <= 128 &&
+        data.transcribedPartsCount is int && data.transcribedPartsCount >= 0 && data.transcribedPartsCount <= 128 &&
+        isValidStage(data.activeStage) &&
+        data.primaryMusicPage is int && data.primaryMusicPage >= 1 && data.primaryMusicPage <= 2000 &&
+        data.stage2PageNum is int && data.stage2PageNum >= 1 && data.stage2PageNum <= 2000 &&
+        data.scoreConcertFifths is int && data.scoreConcertFifths >= -7 && data.scoreConcertFifths <= 7 &&
+        data.stitchAllPages is bool &&
+        data.selectedStripPartId is int && data.selectedStripPartId >= 1 && data.selectedStripPartId <= 256 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    // Blueprint validation helper for Transcription (/projects/{projectId}/transcriptions/{transcriptionId})
+    function isValidTranscription(data, projectId, transcriptionId) {
+      return data.keys().hasAll([
+          'transcriptionId',
+          'projectId',
+          'ownerId',
+          'staveIndex',
+          'partName',
+          'shortName',
+          'section',
+          'clef',
+          'transposition',
+          'percussionPreset',
+          'filename',
+          'musicxml',
+          'rawMusicxml',
+          'pagesProcessed',
+          'manualEditsCount',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'transcriptionId',
+          'projectId',
+          'ownerId',
+          'staveIndex',
+          'partName',
+          'shortName',
+          'section',
+          'clef',
+          'transposition',
+          'percussionPreset',
+          'filename',
+          'musicxml',
+          'rawMusicxml',
+          'pagesProcessed',
+          'manualEditsCount',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.transcriptionId == transcriptionId &&
+        isValidId(data.transcriptionId) &&
+        data.projectId == projectId &&
+        isValidId(data.projectId) &&
+        data.ownerId == request.auth.uid &&
+        isValidId(data.ownerId) &&
+        data.staveIndex is int && data.staveIndex >= 1 && data.staveIndex <= 256 &&
+        data.partName is string && data.partName.size() >= 1 && data.partName.size() <= 160 &&
+        data.shortName is string && data.shortName.size() >= 1 && data.shortName.size() <= 60 &&
+        isValidSection(data.section) &&
+        isValidClef(data.clef) &&
+        data.transposition is string && data.transposition.size() >= 1 && data.transposition.size() <= 80 &&
+        data.percussionPreset is string && data.percussionPreset.size() >= 1 && data.percussionPreset.size() <= 60 &&
+        data.filename is string && data.filename.size() >= 1 && data.filename.size() <= 255 &&
+        data.musicxml is string && data.musicxml.size() <= 450000 &&
+        data.rawMusicxml is string && data.rawMusicxml.size() <= 450000 &&
+        data.pagesProcessed is int && data.pagesProcessed >= 0 && data.pagesProcessed <= 2000 &&
+        data.manualEditsCount is int && data.manualEditsCount >= 0 && data.manualEditsCount <= 100000 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isParentProjectOwner(projectId) {
+      return exists(/databases/$(database)/documents/projects/$(projectId)) &&
+        get(/databases/$(database)/documents/projects/$(projectId)).data.ownerId == request.auth.uid;
+    }
+
+    function parentProjectExistsAfter(projectId) {
+      return existsAfter(/databases/$(database)/documents/projects/$(projectId)) &&
+        getAfter(/databases/$(database)/documents/projects/$(projectId)).data.ownerId == request.auth.uid;
+    }
+
+    match /projects/{projectId} {
+      allow get: if isSignedIn() && isValidId(projectId) && existing().ownerId == request.auth.uid;
+      allow list: if isSignedIn() && existing().ownerId == request.auth.uid;
+
+      allow create: if isVerifiedUser() &&
+        isValidId(projectId) &&
+        isValidProject(incoming(), projectId) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser() &&
+        isValidId(projectId) &&
+        isValidProject(incoming(), projectId) &&
+        existing().ownerId == request.auth.uid &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().projectId == existing().projectId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'title',
+          'composer',
+          'ensembleType',
+          'keySignature',
+          'timeSignature',
+          'fileName',
+          'fileSize',
+          'pageCount',
+          'partsCount',
+          'transcribedPartsCount',
+          'activeStage',
+          'primaryMusicPage',
+          'stage2PageNum',
+          'scoreConcertFifths',
+          'stitchAllPages',
+          'selectedStripPartId',
+          'updatedAt'
+        ]);
+
+      allow delete: if isVerifiedUser() &&
+        isValidId(projectId) &&
+        existing().ownerId == request.auth.uid;
+
+      match /transcriptions/{transcriptionId} {
+        allow get: if isSignedIn() &&
+          isValidId(projectId) &&
+          isValidId(transcriptionId) &&
+          existing().ownerId == request.auth.uid &&
+          isParentProjectOwner(projectId);
+
+        allow list: if isSignedIn() &&
+          existing().ownerId == request.auth.uid &&
+          isParentProjectOwner(projectId);
+
+        allow create: if isVerifiedUser() &&
+          isValidId(projectId) &&
+          isValidId(transcriptionId) &&
+          isValidTranscription(incoming(), projectId, transcriptionId) &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time &&
+          (isParentProjectOwner(projectId) || parentProjectExistsAfter(projectId));
+
+        allow update: if isVerifiedUser() &&
+          isValidId(projectId) &&
+          isValidId(transcriptionId) &&
+          isValidTranscription(incoming(), projectId, transcriptionId) &&
+          existing().ownerId == request.auth.uid &&
+          incoming().ownerId == existing().ownerId &&
+          incoming().projectId == existing().projectId &&
+          incoming().transcriptionId == existing().transcriptionId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          isParentProjectOwner(projectId) &&
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'staveIndex',
+            'partName',
+            'shortName',
+            'section',
+            'clef',
+            'transposition',
+            'percussionPreset',
+            'filename',
+            'musicxml',
+            'rawMusicxml',
+            'pagesProcessed',
+            'manualEditsCount',
+            'updatedAt'
+          ]);
+
+        allow delete: if isVerifiedUser() &&
+          isValidId(projectId) &&
+          isValidId(transcriptionId) &&
+          existing().ownerId == request.auth.uid &&
+          isParentProjectOwner(projectId);
+      }
+    }
+  }
+}

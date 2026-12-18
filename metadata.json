@@ -1,0 +1,6 @@
+{
+  "name": "Partitura — Orchestral Score Part Identifier",
+  "description": "High-capacity orchestral music score PDF analyzer that identifies instrument parts, staves, clefs, and transpositions across scores of any size.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

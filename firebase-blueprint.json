@@ -1,0 +1,284 @@
+{
+  "entities": {
+    "Project": {
+      "title": "Project",
+      "description": "An orchestral score transcription project owned by an authenticated user.",
+      "type": "object",
+      "properties": {
+        "projectId": {
+          "type": "string",
+          "description": "Unique project identifier matching the document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the project owner.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Score title.",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "composer": {
+          "type": "string",
+          "description": "Score composer or arranger.",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "ensembleType": {
+          "type": "string",
+          "description": "Ensemble classification.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "keySignature": {
+          "type": "string",
+          "description": "Detected or selected concert key signature label.",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "timeSignature": {
+          "type": "string",
+          "description": "Score time signature.",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "fileName": {
+          "type": "string",
+          "description": "Original score filename.",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "fileSize": {
+          "type": "integer",
+          "description": "Original file size in bytes."
+        },
+        "pageCount": {
+          "type": "integer",
+          "description": "Total number of pages in the score."
+        },
+        "partsCount": {
+          "type": "integer",
+          "description": "Total number of identified instrument staves."
+        },
+        "transcribedPartsCount": {
+          "type": "integer",
+          "description": "Number of instrument parts with MusicXML transcriptions ready."
+        },
+        "activeStage": {
+          "type": "string",
+          "description": "Current workflow stage identifier.",
+          "enum": [
+            "stage0_preprocess",
+            "stage1_identify",
+            "stage2_horizontal",
+            "stage2_vertical",
+            "stage3_strips",
+            "stage5_homr"
+          ],
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "primaryMusicPage": {
+          "type": "integer",
+          "description": "1-based page number of the primary instrument identification page."
+        },
+        "stage2PageNum": {
+          "type": "integer",
+          "description": "1-based page number active in the stave/barline editor."
+        },
+        "scoreConcertFifths": {
+          "type": "integer",
+          "description": "Concert key signature in circle-of-fifths steps (-7 to +7)."
+        },
+        "stitchAllPages": {
+          "type": "boolean",
+          "description": "Whether all included pages are stitched together for full-part transcription."
+        },
+        "selectedStripPartId": {
+          "type": "integer",
+          "description": "Currently selected instrument stave index."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the project was first created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the project was last updated."
+        }
+      },
+      "required": [
+        "projectId",
+        "ownerId",
+        "title",
+        "composer",
+        "ensembleType",
+        "keySignature",
+        "timeSignature",
+        "fileName",
+        "fileSize",
+        "pageCount",
+        "partsCount",
+        "transcribedPartsCount",
+        "activeStage",
+        "primaryMusicPage",
+        "stage2PageNum",
+        "scoreConcertFifths",
+        "stitchAllPages",
+        "selectedStripPartId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Transcription": {
+      "title": "Transcription",
+      "description": "An individual instrument part metadata and MusicXML transcription belonging to a Project.",
+      "type": "object",
+      "properties": {
+        "transcriptionId": {
+          "type": "string",
+          "description": "Unique transcription key (e.g., part-1) matching the document ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "projectId": {
+          "type": "string",
+          "description": "Parent project ID.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the project owner.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "staveIndex": {
+          "type": "integer",
+          "description": "1-based stave index in the orchestral score."
+        },
+        "partName": {
+          "type": "string",
+          "description": "Full instrument name.",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "shortName": {
+          "type": "string",
+          "description": "Abbreviated instrument name.",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "section": {
+          "type": "string",
+          "description": "Orchestral section classification.",
+          "enum": [
+            "Woodwinds",
+            "Brass",
+            "Percussion",
+            "Strings",
+            "Keyboards",
+            "Vocal",
+            "Other"
+          ],
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "clef": {
+          "type": "string",
+          "description": "Instrument clef.",
+          "enum": ["treble", "bass", "alto", "tenor", "percussion"],
+          "minLength": 1,
+          "maxLength": 20
+        },
+        "transposition": {
+          "type": "string",
+          "description": "Instrument transposition label.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "percussionPreset": {
+          "type": "string",
+          "description": "MuseScore unpitched percussion readout preset ID (or 'none' for pitched parts).",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "filename": {
+          "type": "string",
+          "description": "Export MusicXML filename.",
+          "minLength": 1,
+          "maxLength": 255
+        },
+        "musicxml": {
+          "type": "string",
+          "description": "Post-processed MusicXML 3.1 document text (or empty string if not yet transcribed).",
+          "maxLength": 450000
+        },
+        "rawMusicxml": {
+          "type": "string",
+          "description": "Raw homr MusicXML text before concert-key or percussion preset post-processing.",
+          "maxLength": 450000
+        },
+        "pagesProcessed": {
+          "type": "integer",
+          "description": "Number of systems/pages processed."
+        },
+        "manualEditsCount": {
+          "type": "integer",
+          "description": "Count of inline measure text edits applied."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when this part record was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when this part record was last updated."
+        }
+      },
+      "required": [
+        "transcriptionId",
+        "projectId",
+        "ownerId",
+        "staveIndex",
+        "partName",
+        "shortName",
+        "section",
+        "clef",
+        "transposition",
+        "percussionPreset",
+        "filename",
+        "musicxml",
+        "rawMusicxml",
+        "pagesProcessed",
+        "manualEditsCount",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/Project" },
+      "description": "Top-level orchestral score projects owned by individual authenticated users."
+    },
+    "/projects/{projectId}/transcriptions/{transcriptionId}": {
+      "schema": { "$ref": "#/entities/Transcription" },
+      "description": "Per-part instrument metadata and MusicXML transcriptions belonging to a parent project."
+    }
+  }
+}
