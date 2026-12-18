@@ -315,6 +315,23 @@ function formatHomrErrorMessage(err: any, mode: 'orchestral' | 'solo' = 'orchest
 dotenv.config();
 
 const app = express();
+// Bound anonymous use of the server's Gemini key on public deployments.
+const geminiRoutes = new Set(['/api/identify-parts', '/api/detect-clef-key-header', '/api/studio-assistant']);
+const configuredGeminiLimit = Number.parseInt(process.env.GEMINI_DAILY_REQUEST_LIMIT || '60', 10);
+const geminiDailyLimit = Number.isFinite(configuredGeminiLimit) && configuredGeminiLimit > 0
+  ? configuredGeminiLimit : 60;
+let geminiDay = Math.floor(Date.now() / 86_400_000);
+let geminiRequests = 0;
+app.use((req, res, next) => {
+  if (process.env.NODE_ENV !== 'production' || req.method !== 'POST' || !geminiRoutes.has(req.path)) return next();
+  const day = Math.floor(Date.now() / 86_400_000);
+  if (day !== geminiDay) { geminiDay = day; geminiRequests = 0; }
+  if (geminiRequests >= geminiDailyLimit) {
+    return res.status(429).json({ error: 'GEMINI_DAILY_LIMIT', message: 'Daily Gemini request limit reached. Try again tomorrow.' });
+  }
+  geminiRequests++;
+  next();
+});
 app.use(express.json({ limit: '50mb' }));
 
 app.use((req, res, next) => {
